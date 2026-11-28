@@ -44,7 +44,7 @@ T_MICE = "MiceForReproduction"
 T_STRAIN = "Strain"
 T_MATING = "Mating"
 T_LOCATION = "Location"
-T_EARTAG = "EarTag"
+T_EARTAG = "Ear tag"  # 2026-11-28 に EarTag から改名
 
 # ---- 交配の条件 ----
 WEEKS = 52
@@ -156,8 +156,8 @@ def fetch_inputs(at):
     inputs = {
         "plans": at.list_all(T_PLAN),
         "strains": at.list_all(T_STRAIN, ["name"]),
-        "mice": at.list_all(T_MICE, ["mouseId", "strainCode", "sex", "birthDate", "terminationDate", "retire",
-                                     "matingCount", "MatingNext", "location", "earTag"]),
+        "mice": at.list_all(T_MICE, ["mouseId", "strainCode", "Sex", "Birth date", "terminationDate", "retire",
+                                     "matingCount", "MatingNext", "location", "Ear tag"]),
         "matings": at.list_all(T_MATING, ["purposeStrain", "purpose", "motherMouseId", "fatherMouseId",
                                           "matingDate", "separation", "male", "female"]),
         "locations": at.list_all(T_LOCATION, ["locationName"]),
@@ -405,9 +405,9 @@ class Simulator:
         mice = []
         for r in records:
             f = r["fields"]
-            birth = parse_date(f.get("birthDate"))
+            birth = parse_date(f.get("Birth date"))
             strains = f.get("strainCode") or []
-            sex = f.get("sex")
+            sex = f.get("Sex")
             if f.get("retire") or not birth or not strains or sex not in ("M", "F"):
                 continue
             term = parse_date(f.get("terminationDate"))
@@ -420,7 +420,7 @@ class Simulator:
                 done_date=self.start if sex == "F" and count >= FEMALE_MAX_MATINGS else None,
                 label=f.get("mouseId") or r["id"],
                 location=", ".join(self.location_name.get(x, "") for x in f.get("location") or []),
-                ear=", ".join(self.ear_name.get(x, "") for x in f.get("earTag") or [])))
+                ear=", ".join(self.ear_name.get(x, "") for x in f.get("Ear tag") or [])))
         return mice
 
     def _groups(self):
