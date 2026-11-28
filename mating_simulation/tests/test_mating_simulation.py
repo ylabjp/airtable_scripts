@@ -36,8 +36,13 @@ START = date(2026, 11, 20)
 HET, WT = "recStrainHet0001", "recStrainWT00001"
 
 
+# Airtable 側の列名。2026-11-28 に sex -> Sex, birthDate -> Birth date, earTag -> Ear tag と改名した。
+# 空白を含む列名はキーワード引数に書けないので、架空データは旧名で書き、ここで実際の列名に直す。
+FIELD_NAMES = {"sex": "Sex", "birthDate": "Birth date", "earTag": "Ear tag"}
+
+
 def rec(rid, **fields):
-    return {"id": rid, "fields": fields}
+    return {"id": rid, "fields": {FIELD_NAMES.get(k, k): val for k, val in fields.items()}}
 
 
 def make_inputs(per_week=1, n_males=4, extra_mice=(), extra_matings=()):
